@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Flappy Neon // Retro Arcade</title>
+  <meta name="description" content="A visually stunning Cyberpunk-themed Flappy Bird game built with HTML5 Canvas, Vanilla CSS, and JavaScript.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <!-- Background glow effects -->
+  <div class="ambient-glow cyan"></div>
+  <div class="ambient-glow pink"></div>
+
+  <div id="game-wrapper">
+    <!-- Game Container holding Canvas and Overlays -->
+    <div id="game-container">
+      <!-- Main Game Canvas -->
+      <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+      <!-- Notification banner for speed/difficulty updates -->
+      <div id="notification-banner" class="notification hidden">OVERDRIVE ACTIVE</div>
+
+      <!-- Head-up Display (Score/HUD) -->
+      <div id="hud" class="hidden">
+        <div class="hud-item">
+          <span class="label">SCORE</span>
+          <span id="scoreVal" class="value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">BEST</span>
+          <span id="bestVal" class="value">0</span>
+        </div>
+      </div>
+
+      <!-- Start Screen Overlay -->
+      <div id="start-screen" class="overlay active">
+        <div class="glass-panel">
+          <h1 class="game-title">FLAPPY<br><span class="neon-text">NEON</span></h1>
+          <p class="subtitle">RETRO CYBER RUN</p>
+
+          <!-- Character Selector -->
+          <div class="character-selector">
+            <span class="selector-label">CHOOSE YOUR CORE:</span>
+            <div class="ship-options">
+              <button class="ship-opt active" data-ship="gold">
+                <span class="ship-preview gold"></span>
+                <span class="opt-name">AERO-G</span>
+              </button>
+              <button class="ship-opt" data-ship="cyan">
+                <span class="ship-preview cyan"></span>
+                <span class="opt-name">CYPHER</span>
+              </button>
+              <button class="ship-opt" data-ship="pink">
+                <span class="ship-preview pink"></span>
+                <span class="opt-name">VIXEN</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="instructions">
+            <div class="control-hint">
+              <span class="icon">👆</span>
+              <span>Click / Tap or press <strong>SPACE</strong> to Jump</span>
+            </div>
+          </div>
+
+          <button id="start-btn" class="neon-btn cyan-btn">INITIALIZE SYSTEM</button>
+        </div>
+      </div>
+
+      <!-- Game Over Screen Overlay -->
+      <div id="game-over-screen" class="overlay hidden">
+        <div class="glass-panel">
+          <h2 class="game-over-title">SYSTEM<br><span class="neon-text-pink">CRASHED</span></h2>
+          
+          <div class="stats-panel">
+            <div class="stat-row">
+              <span>SCORE DELIVERED:</span>
+              <span id="finalScoreVal" class="stat-value text-pink">0</span>
+            </div>
+            <div class="stat-row">
+              <span>HIGHEST SCORE:</span>
+              <span id="highScoreVal" class="stat-value text-cyan">0</span>
+            </div>
+            <div id="new-record-tag" class="new-record hidden">NEW RECORD ACHIEVED</div>
+          </div>
+
+          <button id="restart-btn" class="neon-btn pink-btn">REBOOT ENGINE</button>
+        </div>
+      </div>
+
+      <!-- Control buttons top corners -->
+      <div id="controls-overlay">
+        <button id="mute-btn" class="circle-btn" aria-label="Toggle sound">
+          <span class="sound-icon-on">🔊</span>
+          <span class="sound-icon-off hidden">🔇</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Game Logic Script -->
+  <script src="game.js?v=2"></script>
+</body>
+</html>
